@@ -1688,7 +1688,8 @@
 
     </article>
 
-    <!-- BIZPULSE -->
+
+<!-- BIZPULSE -->
 
 <article class="project-card">
 
@@ -1717,15 +1718,15 @@
 
   </div>
 
-  <div style="margin-top:20px">
+  <div style="margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;">
 
     <a
       class="btn btn-secondary"
-      style="
-        color:#2563eb;
-        border-color:#dbeafe;
-        background:#eff6ff;
-      "
+    style="
+  color:#2563eb;
+  border-color:#dbeafe;
+  background:#eff6ff;
+"
       href="https://github.com/laclipi/bizpulse"
       target="_blank"
       rel="noopener"
@@ -1735,9 +1736,21 @@
       </span>
     </a>
 
+    <a
+      class="btn btn-secondary"
+      href="https://youtu.be/QoKhYZZHweY"
+      target="_blank"
+      rel="noopener"
+    >
+      <span id="bizpulseDemo">
+        Watch demo
+      </span>
+    </a>
+
   </div>
 
 </article>
+
 
   </div>
 
@@ -2009,10 +2022,10 @@
 
   </footer>
 
-  <!-- =========================
-       LANGUAGE SYSTEM
-  ========================= -->
-
+  
+<!-- =========================
+     LANGUAGE SYSTEM
+========================= -->
 
 <script>
   const translations = {
@@ -2041,7 +2054,8 @@
         "Barcelona · Disponible para oportunidades Junior Backend / Full Stack",
       bizpulseDescription:
         "Plataforma SaaS modular para pequeños negocios. Permite gestionar clientes, ventas y gastos, consultar indicadores financieros y administrar equipos con autenticación JWT, control de roles y aislamiento de datos por empresa.",
-      bizpulseRepo: "Ver repositorio"
+      bizpulseRepo: "Ver repositorio",
+      bizpulseDemo: "Ver showcase"
     },
 
     en: {
@@ -2069,41 +2083,53 @@
         "Barcelona · Open to Junior Backend / Full Stack opportunities",
       bizpulseDescription:
         "Modular SaaS platform for small businesses. It supports customer, sales and expense management, financial insights and team administration, with JWT authentication, role-based access control and business-level data isolation.",
-      bizpulseRepo: "View repository"
+      bizpulseRepo: "View repository",
+      bizpulseDemo: "Watch demo"
     }
   };
 
-  function setLanguage(language) {
-    const t = translations[language];
+  function setLanguage(lang) {
+    const t = translations[lang];
+    if (!t) return;
 
-    document.documentElement.lang = language;
+    document.documentElement.lang = lang;
 
-    document.getElementById("subtitle").textContent = t.subtitle;
-    document.getElementById("contactBtn").textContent = t.contact;
-    document.getElementById("buildingTitle").textContent = t.building;
-    document.getElementById("experienceTitle").textContent = t.experience;
-    document.getElementById("projectsTitle").textContent = t.projects;
-    document.getElementById("taskDescription").textContent = t.taskDescription;
-    document.getElementById("taskRepo").textContent = t.taskRepo;
-    document.getElementById("chatbotDescription").textContent = t.chatbotDescription;
-    document.getElementById("chatbotShowcase").textContent = t.chatbotShowcase;
-    document.getElementById("chatbotDemo").textContent = t.chatbotDemo;
-    document.getElementById("bizpulseDescription").textContent = t.bizpulseDescription;
-    document.getElementById("bizpulseRepo").textContent = t.bizpulseRepo;
-    document.getElementById("aboutTitle").textContent = t.about;
-    document.getElementById("aboutText1").textContent = t.about1;
-    document.getElementById("aboutText2").textContent = t.about2;
-    document.getElementById("aboutText3").textContent = t.about3;
-    document.getElementById("techTitle").textContent = t.tech;
-    document.getElementById("footerText").textContent = t.footer;
+    const elements = {
+      subtitle: "subtitle",
+      contactBtn: "contact",
+      buildingTitle: "building",
+      experienceTitle: "experience",
+      projectsTitle: "projects",
+      taskDescription: "taskDescription",
+      taskRepo: "taskRepo",
+      chatbotDescription: "chatbotDescription",
+      chatbotShowcase: "chatbotShowcase",
+      chatbotDemo: "chatbotDemo",
+      aboutTitle: "about",
+      aboutText1: "about1",
+      aboutText2: "about2",
+      aboutText3: "about3",
+      techTitle: "tech",
+      footerText: "footer",
+      bizpulseDescription: "bizpulseDescription",
+      bizpulseRepo: "bizpulseRepo",
+      bizpulseDemo: "bizpulseDemo",
+      navExperience: "experience",
+      navProjects: "projects",
+      navStack: "tech",
+      navAbout: "about",
+      navContact: "contact"
+    };
 
-    localStorage.setItem("language", language);
+    Object.entries(elements).forEach(([id, key]) => {
+      const element = document.getElementById(id);
+      if (element && t[key]) {
+        element.textContent = t[key];
+      }
+    });
   }
 
-  const savedLanguage = localStorage.getItem("language") || "es";
-  setLanguage(savedLanguage);
+  setLanguage("es");
 </script>
-
 </body>
-
 </html>
